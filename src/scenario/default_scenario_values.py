@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 @dataclass
 class DefaultOutputs:
@@ -30,40 +30,40 @@ class DefaultTrajectory:
     sample_number: int = 10
     dist_ap_m: float = 300.0
 
-    max_distance_m: float = 5556
-    min_distance_m: float = 280
+    max_distance_m: float = 6000#5556
+    min_distance_m: float = 80#280
     distribution: str = "exp"
-    distrib_param: float = 1.41
+    distrib_param: float = 1.2#1.41
 
     alpha_h_distrib: str = 'normal' # or uniform for ranges, with alpha_h_min and alpha_h_max
     alpha_h_min: float = None
     alpha_h_max: float = None
     alpha_h_deg: float = 0
-    std_alpha_h_deg: float = 2
+    std_alpha_h_deg: float = 6#2
 
     alpha_v_distrib: str = 'normal' # or uniform for ranges, with alpha_v_min and alpha_v_max
     alpha_v_min: float = None
     alpha_v_max: float = None
-    alpha_v_deg: float = -3
-    std_alpha_v_deg: float = 0.4
+    alpha_v_deg: float = -6#-3
+    std_alpha_v_deg: float = 2.0#0.4
     
     yaw_distrib: str = 'normal' # or uniform for ranges, with yaw_min and yaw_max
     yaw_min: float = None
     yaw_max: float = None
     yaw_deg: float = 0
-    std_yaw_deg: float = 5.0
+    std_yaw_deg: float = 15#5.0
 
     pitch_distrib: str = 'normal' # or uniform for ranges, with yaw_min and yaw_max
     pitch_min: float = None
     pitch_max: float = None
-    pitch_deg: float = -4
-    std_pitch_deg: float = 2
+    pitch_deg: float = -10#-4
+    std_pitch_deg: float = 6#2
 
     roll_distrib: str = 'normal' # or uniform for ranges, with yaw_min and yaw_max
     roll_min: float = None
     roll_max: float = None
     roll_deg: float = 0
-    std_roll_deg: float = 5
+    std_roll_deg: float = 20#5
     
     use_ODD: bool = False
 
@@ -72,20 +72,23 @@ class DefaultImage:
     height: int = 2048
     width: int = 2448
     fov_x: float = 30.0
-    fov_y: float = None
+    fov_y: Optional[float] = None
     watermark_height: int = 0
 
 
 @dataclass
 class ScenarioContent:
     airports_runways: Dict[str, List[str]] = field(default_factory=dict)
-    image: DefaultImage = DefaultImage()
+
+    # ✅ use default_factory for dataclass/object defaults
+    image: DefaultImage = field(default_factory=DefaultImage)
+    trajectory: DefaultTrajectory = field(default_factory=DefaultTrajectory)
+    time: DefaultTime = field(default_factory=DefaultTime)
+
     poses: list = field(default_factory=list)
     runways_database: str = "data/filtered_runways_database_Final.json"
-    trajectory: DefaultTrajectory = DefaultTrajectory()
-    time: DefaultTime = DefaultTime()
 
-    def from_dict(self, in_dict): # TODO rework the json files for scenarios loading 
+    def from_dict(self, in_dict):
         self.airports_runways = in_dict["airports_runways"]
         self.image.__dict__.update(in_dict["image"])
         self.time.__dict__.update(in_dict["time"])

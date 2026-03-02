@@ -1,7 +1,7 @@
 from yaml import safe_load
 from enum import Enum
 
-runways_db_gearth = "data/runways_db_V2_GEarth.json"
+runways_db_gearth = "data/filtered_runways_database_Final.json"   # "data/runways_db_V2_GEarth.json"
 runways_db_arcgis = "data/runways_db_V2_ArcGIS.json"
 runways_db_bing = "data/runways_db_V2_Bing.json"
 runways_db_real = "data/runways_db_V2_real.json"

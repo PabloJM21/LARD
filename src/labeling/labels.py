@@ -143,7 +143,7 @@ class Labels:
         :return: list of columns names
         :rtype: list of string
         """
-        return [f"x_{name}" for name in CORNERS_NAMES]
+        return [f"x_{name}" for name in NEW_CORNERS_NAMES]
 
     @property
     def y_corners_names(self) -> List[str]:
@@ -153,7 +153,7 @@ class Labels:
         :return: list of columns names
         :rtype: list of string
         """
-        return [f"y_{name}" for name in CORNERS_NAMES]
+        return [f"y_{name}" for name in NEW_CORNERS_NAMES]
 
     @property
     def watermark_size(self) -> str:
@@ -205,16 +205,16 @@ class Labels:
         """
         pos_in_img = np.zeros(4)
         coord = ["x", "y"]
-        ordered_dict = {f"{c}_{name}": [] for name in CORNERS_NAMES for c in coord}
+        ordered_dict = {f"{c}_{name}": [] for name in NEW_CORNERS_NAMES for c in coord}
         for _, row in self.df.iterrows():
             for i in range(4):
-                col_x = f"x_{CORNERS_NAMES[i]}"
-                col_y = f"y_{CORNERS_NAMES[i]}"
+                col_x = f"x_{NEW_CORNERS_NAMES[i]}"
+                col_y = f"y_{NEW_CORNERS_NAMES[i]}"
                 pos_in_img[i] = row[col_x] + row[col_y] * row["width"]
             point_order = pos_in_img.argsort()
-            for i, name in enumerate(CORNERS_NAMES):
+            for i, name in enumerate(NEW_CORNERS_NAMES):
                 for c in coord:
-                    col = f"{c}_{CORNERS_NAMES[point_order[i]]}"
+                    col = f"{c}_{NEW_CORNERS_NAMES[point_order[i]]}"
                     ordered_dict[f"{c}_{name}"].append(row[col])
         for key, val in ordered_dict.items():
             self.df[key] = val

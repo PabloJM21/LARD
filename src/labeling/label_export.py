@@ -75,7 +75,7 @@ def export_labels(dataset_type, yaml_scenario_path, export_dir=None, out_labels_
 
     # Load the appropriate runways database
     # database no longer depends on yaml. It depends on the image generator.
-    database_path = database_name (dataset_type)
+    database_path = database_name(dataset_type)
 
     print("For labeling, using runways database at ", database_path)
     with open(database_path, 'r') as f:
